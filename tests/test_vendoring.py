@@ -34,7 +34,7 @@ def test_init_is_light():
             "print(meshkit.__version__)")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
                          check=True, cwd=ROOT)
-    assert out.stdout.strip() == "0.1.0"
+    assert out.stdout.strip() == "0.2.0"
 
 
 def _git(cwd, *args):
@@ -79,7 +79,7 @@ def test_vendor_and_import(kit, plugin):
     record = json.loads((target / "VENDORED.json").read_text())
     head = subprocess.run(["git", "-C", str(kit), "rev-parse", "HEAD"], capture_output=True,
                           text=True, check=True).stdout.strip()
-    assert record["version"] == "0.1.0" and record["source_commit"] == head
+    assert record["version"] == "0.2.0" and record["source_commit"] == head
     assert record["files"] == {n: hashlib.sha256((kit / "meshkit" / n).read_bytes())
                                .hexdigest() for n in MODULES}
     code = ("import sys\n"
@@ -91,7 +91,7 @@ def test_vendor_and_import(kit, plugin):
     out = subprocess.run([sys.executable, "-c", code], cwd=plugin, capture_output=True,
                          text=True, check=False)
     assert out.returncode == 0, out.stderr
-    assert out.stdout.strip() == "meshkit/0.1.0"
+    assert out.stdout.strip() == "meshkit/0.2.0"
 
 
 def test_revendor_replaces_the_old_copy(kit, plugin):

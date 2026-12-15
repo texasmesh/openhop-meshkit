@@ -146,3 +146,88 @@ def test_group_text_is_a_tuple():
     secret, payload = _hello()
     ts, sender, text = decrypt_group_text(secret, payload)
     assert (sender, text) == ("alice", "hello mesh")
+
+
+# ---------------------------------------------------------------------- probe_group_text
+
+def _vec(vid):
+    v = next(v for v in VECTORS if v["id"] == vid)
+    return bytes.fromhex(v["secret_hex"]), bytes.fromhex(v["payload_hex"])
+
+
+def _payload(secret, text):
+    """A GRP_TXT payload for any text, through openhop_core's encrypt path."""
+    from openhop_core.protocol.crypto import CryptoUtils
+    key = secret.ljust(32, b"\x00")
+    plain = (1765800000).to_bytes(4, "little") + b"\x00" + text.encode()
+    return bytes([channel_hash_byte(secret)]) + CryptoUtils.encrypt_then_mac(key[:16], key, plain)
+
+
+def test_probe_matches_decrypt_on_every_vector():
+    for v in VECTORS:
+        secret, payload = bytes.fromhex(v["secret_hex"]), bytes.fromhex(v["payload_hex"])
+        ok, tags = channels.probe_group_text(secret, payload, harvest_tags=True)
+        want = v["expected"]
+        assert ok == bool(want and want["sender"] and "\ufffd" not in want["text"]
+                          and "\ufffd" not in want["sender"]), v["id"]
+        assert ok or tags == []
+
+
+def test_probe_returns_only_a_bool_and_tags():
+    secret, payload = _vec("bot_hello")
+    assert channels.probe_group_text(secret, payload) == (True, [])
+    assert channels.probe_group_text(secret, payload, harvest_tags=True) == (True, [])
+
+
+def test_probe_canary_never_leaks_plaintext(caplog):
+    import logging
+    marker_text, marker_sender = "CANARY-7f3a91-text", "CANARY-2b8c44-sender"
+    secret = hashtag_secret("#bot")
+    payload = _payload(secret, f"{marker_sender}: {marker_text} #Alpha")
+    with caplog.at_level(logging.DEBUG):
+        got = channels.probe_group_text(secret, payload, harvest_tags=True)
+    assert got == (True, ["#alpha"])
+    blob = repr(got) + str(got) + caplog.text
+    assert "CANARY" not in blob and "canary" not in blob.lower() or "#alpha" in blob
+    assert marker_text not in blob and marker_sender not in blob
+    assert caplog.text == ""
+
+
+def test_probe_tags():
+    secret = hashtag_secret("#bot")
+
+    def probe(text):
+        return channels.probe_group_text(secret, _payload(secret, text), harvest_tags=True)
+
+    assert probe("a: join #Tx-DFW and #tx-dfw, also #de_nrw!") == (True, ["#tx-dfw", "#de_nrw"])
+    assert probe("a: x" + " #t" * 30)[1] == ["#t"]
+    many = " ".join(f"#t{i}" for i in range(40))
+    assert probe("a: " + many)[1] == [f"#t{i}" for i in range(16)]
+    assert probe("a: #" + "x" * 31)[1] == ["#" + "x" * 31]
+    assert probe("a: #" + "x" * 32)[1] == []
+    assert probe("a: nothing#here #caf\u00e9 ##x #")[1] == []
+    # tags in the sender part do not count
+    assert probe("#spy: hello") == (True, [])
+    assert channels.probe_group_text(secret, _payload(secret, "a: #t")) == (True, [])
+
+
+def test_probe_shape_and_utf8():
+    secret = hashtag_secret("#bot")
+    assert channels.probe_group_text(secret, _payload(secret, "no sender here")) == (False, [])
+    assert channels.probe_group_text(secret, _payload(secret, ": leading")) == (False, [])
+    bad = _payload(secret, "a: x")  # valid
+    assert channels.probe_group_text(secret, bad)[0]
+    from openhop_core.protocol.crypto import CryptoUtils
+    key = secret.ljust(32, b"\x00")
+    plain = bytes(4) + b"\x00" + b"a: bad \xff"
+    raw = bytes([channel_hash_byte(secret)]) + CryptoUtils.encrypt_then_mac(key[:16], key, plain)
+    assert channels.probe_group_text(secret, raw) == (False, [])
+
+
+@pytest.mark.parametrize("secret,payload", [
+    (b"short", b"x" * 40), (None, b"x"), (hashtag_secret("#bot"), None),
+    (hashtag_secret("#bot"), b""), (hashtag_secret("#bot"), "text"), (123, 456),
+    (hashtag_secret("#bot"), bytes(range(64))),
+])
+def test_probe_swallows_everything(secret, payload):
+    assert channels.probe_group_text(secret, payload, harvest_tags=True) == (False, [])

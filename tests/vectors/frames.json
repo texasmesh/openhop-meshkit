@@ -1,0 +1,502 @@
+{
+  "description": "MeshCore frame and region vectors; see make_frames.py",
+  "regions": [
+    "#tx-dfw",
+    "#de-nrw",
+    "#usa",
+    "#mesh_ops-2"
+  ],
+  "frames": [
+    {
+      "id": "flood_advert",
+      "frame_hex": "110003a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 4,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "",
+        "path_len": 0,
+        "payload_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61"
+      },
+      "note": ""
+    },
+    {
+      "id": "flood_group_text",
+      "frame_hex": "15020b30cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "0b30",
+        "path_len": 2,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": ""
+    },
+    {
+      "id": "direct_group_text",
+      "frame_hex": "16010bcc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 2,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "0b",
+        "path_len": 1,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": ""
+    },
+    {
+      "id": "direct_no_path",
+      "frame_hex": "1600cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 2,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "",
+        "path_len": 0,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": ""
+    },
+    {
+      "id": "flood_hash1_3hops",
+      "frame_hex": "15030b3055cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "0b3055",
+        "path_len": 3,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": ""
+    },
+    {
+      "id": "flood_hash1_max_hops",
+      "frame_hex": "113f0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc0103a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 4,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01",
+        "path_len": 63,
+        "payload_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61"
+      },
+      "note": "long path"
+    },
+    {
+      "id": "flood_hash2_3hops",
+      "frame_hex": "15430b30557a9fc4cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 2,
+        "path_hex": "0b30557a9fc4",
+        "path_len": 67,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": ""
+    },
+    {
+      "id": "flood_hash2_max_hops",
+      "frame_hex": "115f0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 4,
+        "payload_version": 0,
+        "hash_size": 2,
+        "path_hex": "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc",
+        "path_len": 95,
+        "payload_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61"
+      },
+      "note": "long path"
+    },
+    {
+      "id": "flood_hash3_3hops",
+      "frame_hex": "15830b30557a9fc4e90e33cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 3,
+        "path_hex": "0b30557a9fc4e90e33",
+        "path_len": 131,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": ""
+    },
+    {
+      "id": "flood_hash3_max_hops",
+      "frame_hex": "11950b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc0103a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 4,
+        "payload_version": 0,
+        "hash_size": 3,
+        "path_hex": "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01",
+        "path_len": 149,
+        "payload_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61"
+      },
+      "note": "long path"
+    },
+    {
+      "id": "flood_empty_payload",
+      "frame_hex": "1500",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "",
+        "path_len": 0,
+        "payload_hex": ""
+      },
+      "note": "header and path_len only"
+    },
+    {
+      "id": "version_1",
+      "frame_hex": "5500cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 5,
+        "payload_version": 1,
+        "hash_size": 1,
+        "path_hex": "",
+        "path_len": 0,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": ""
+    },
+    {
+      "id": "transport_flood_group_tx-dfw",
+      "frame_hex": "1411fe0000010bcc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 0,
+        "has_transport": true,
+        "transport_codes": [
+          65041,
+          0
+        ],
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "0b",
+        "path_len": 1,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": "scoped to #tx-dfw"
+    },
+    {
+      "id": "transport_flood_group_de-nrw",
+      "frame_hex": "14d9e20000010bcc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 0,
+        "has_transport": true,
+        "transport_codes": [
+          58073,
+          0
+        ],
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "0b",
+        "path_len": 1,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": "scoped to #de-nrw"
+    },
+    {
+      "id": "transport_flood_advert_tx-dfw",
+      "frame_hex": "10a53b0000420b30557a03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61",
+      "expected": {
+        "route_type": 0,
+        "has_transport": true,
+        "transport_codes": [
+          15269,
+          0
+        ],
+        "payload_type": 4,
+        "payload_version": 0,
+        "hash_size": 2,
+        "path_hex": "0b30557a",
+        "path_len": 66,
+        "payload_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b840f83f692caa88eb581e72ecd64e44687d1b51a0d87057f38d362c793edc38bb759f0a5f55210572cea5176241c40df66dfb770e0658bac90507f51a9121feda64b4e70a9160f6f20100f33afa6e6f64652d61"
+      },
+      "note": "scoped to #tx-dfw"
+    },
+    {
+      "id": "transport_direct_group_usa",
+      "frame_hex": "1787b73412810b3055cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 3,
+        "has_transport": true,
+        "transport_codes": [
+          46983,
+          4660
+        ],
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 3,
+        "path_hex": "0b3055",
+        "path_len": 129,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": ""
+    },
+    {
+      "id": "transport_second_code",
+      "frame_hex": "140100d9e200cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 0,
+        "has_transport": true,
+        "transport_codes": [
+          1,
+          58073
+        ],
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "",
+        "path_len": 0,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": "region in the second code"
+    },
+    {
+      "id": "transport_unknown_region",
+      "frame_hex": "14efbefeca00cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c",
+      "expected": {
+        "route_type": 0,
+        "has_transport": true,
+        "transport_codes": [
+          48879,
+          51966
+        ],
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 1,
+        "path_hex": "",
+        "path_len": 0,
+        "payload_hex": "cc163153890076d0d7ff3f7b02b5c4dc0b4e6e2f31456f0993ce2a29aad1283f96cb5c"
+      },
+      "note": ""
+    },
+    {
+      "id": "empty",
+      "frame_hex": "",
+      "expected": null,
+      "note": "no bytes"
+    },
+    {
+      "id": "one_byte",
+      "frame_hex": "15",
+      "expected": null,
+      "note": "header only"
+    },
+    {
+      "id": "transport_short_codes",
+      "frame_hex": "14010002",
+      "expected": null,
+      "note": "transport route cut inside the codes"
+    },
+    {
+      "id": "transport_no_path_len",
+      "frame_hex": "1401000200",
+      "expected": null,
+      "note": "codes but no path_len"
+    },
+    {
+      "id": "path_truncated",
+      "frame_hex": "15420b",
+      "expected": null,
+      "note": "path_len says 2 hops of 2 bytes, 1 byte present"
+    },
+    {
+      "id": "path_truncated_by_one",
+      "frame_hex": "15420b3055",
+      "expected": null,
+      "note": "one byte short of the path"
+    },
+    {
+      "id": "garbage_ff",
+      "frame_hex": "ffffffffffffffff",
+      "expected": null,
+      "note": "route 3 with hash size 4"
+    },
+    {
+      "id": "garbage_ff_long",
+      "frame_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": null,
+      "note": "route 3 with hash size 4, plenty of bytes"
+    },
+    {
+      "id": "reserved_hash_size_4",
+      "frame_hex": "15c101020304",
+      "expected": null,
+      "note": "path_len bits[7:6]=3 (hash size 4): reserved, meshkit refuses; OpenBot decodes it",
+      "openbot_expected": {
+        "route_type": 1,
+        "has_transport": false,
+        "transport_codes": null,
+        "payload_type": 5,
+        "payload_version": 0,
+        "hash_size": 4,
+        "path_hex": "01020304",
+        "path_len": 193,
+        "payload_hex": ""
+      }
+    },
+    {
+      "id": "garbage_00",
+      "frame_hex": "000000",
+      "expected": null,
+      "note": "route 0 with 3 bytes"
+    }
+  ],
+  "region_keys": [
+    {
+      "name": "#tx-dfw",
+      "canonical": "#tx-dfw",
+      "key_hex": "2a38d42289b7addadd1fe03b6ffd1e98"
+    },
+    {
+      "name": "#de-nrw",
+      "canonical": "#de-nrw",
+      "key_hex": "128c1cd8b211b3f56835e8b8359946b8"
+    },
+    {
+      "name": "#usa",
+      "canonical": "#usa",
+      "key_hex": "418f6396cea59e2cc79f06d1566eec31"
+    },
+    {
+      "name": "#mesh_ops-2",
+      "canonical": "#mesh_ops-2",
+      "key_hex": "bd185cb37e4db23785f39e296d054847"
+    },
+    {
+      "name": "tx-dfw",
+      "canonical": "#tx-dfw",
+      "key_hex": "2a38d42289b7addadd1fe03b6ffd1e98"
+    },
+    {
+      "name": "TX-DFW",
+      "canonical": "#tx-dfw",
+      "key_hex": "2a38d42289b7addadd1fe03b6ffd1e98"
+    },
+    {
+      "name": "#Mesh_Ops-2",
+      "canonical": "#mesh_ops-2",
+      "key_hex": "bd185cb37e4db23785f39e296d054847"
+    },
+    {
+      "name": "#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "canonical": "#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "key_hex": "cf47d0ca3376577b1a8b5820e36cfd11"
+    }
+  ],
+  "invalid_regions": [
+    "",
+    "   ",
+    "#",
+    "$private",
+    "#café",
+    "*",
+    "?",
+    "#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  "codes": [
+    {
+      "frame": "transport_flood_group_tx-dfw",
+      "payload_type": 5,
+      "by_region": {
+        "#tx-dfw": 65041,
+        "#de-nrw": 58073,
+        "#usa": 46983,
+        "#mesh_ops-2": 11347
+      }
+    },
+    {
+      "frame": "transport_flood_group_de-nrw",
+      "payload_type": 5,
+      "by_region": {
+        "#tx-dfw": 65041,
+        "#de-nrw": 58073,
+        "#usa": 46983,
+        "#mesh_ops-2": 11347
+      }
+    },
+    {
+      "frame": "transport_flood_advert_tx-dfw",
+      "payload_type": 4,
+      "by_region": {
+        "#tx-dfw": 15269,
+        "#de-nrw": 42774,
+        "#usa": 30606,
+        "#mesh_ops-2": 32523
+      }
+    },
+    {
+      "frame": "transport_direct_group_usa",
+      "payload_type": 5,
+      "by_region": {
+        "#tx-dfw": 65041,
+        "#de-nrw": 58073,
+        "#usa": 46983,
+        "#mesh_ops-2": 11347
+      }
+    },
+    {
+      "frame": "transport_second_code",
+      "payload_type": 5,
+      "by_region": {
+        "#tx-dfw": 65041,
+        "#de-nrw": 58073,
+        "#usa": 46983,
+        "#mesh_ops-2": 11347
+      }
+    },
+    {
+      "frame": "transport_unknown_region",
+      "payload_type": 5,
+      "by_region": {
+        "#tx-dfw": 65041,
+        "#de-nrw": 58073,
+        "#usa": 46983,
+        "#mesh_ops-2": 11347
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 A small shared library for openHop Repeater plugins (Mesh Bridge, Channel Archive, and
 Mesh Lens later). It holds the parts that are easy to get subtly wrong and costly when
 they are wrong: the openHop API client that carries an administrator-equivalent token,
-the token file, channel decryption, webhook delivery, and sanitising mesh text.
+the token file, channel decryption, webhook delivery, and sanitising mesh text, and reading packet headers and region codes.
 
 **Not on PyPI, by design.** Each plugin vendors a pinned copy into its own package, so a
 plugin wheel has no meshkit dependency to resolve, two plugins can't fight over versions
@@ -19,6 +19,7 @@ stays a normal dependency that the plugin lists itself.
 | `meshkit.token` | The token at rest: `<data>/openhop_token`, mode 0600, written atomically via `O_EXCL\|O_NOFOLLOW`, read with `O_NOFOLLOW`, and refused if it's a symlink, the wrong owner or mode, or malformed. `token_like_in()` finds a token pasted into config. |
 | `meshkit.channels` | MeshCore group channels: `hashtag_secret()`, `channel_hash_byte()`, `decrypt_group_text()` → `GroupText(timestamp, sender, text)`. |
 | `meshkit.webhook` | Discord, Slack and generic JSON webhooks: per-format URL rules, payloads hardened for hostile text (Discord markdown escaped, no mentions, no embeds; Slack escaped, no unfurls; generic `@` defused), a bounded queue, hourly budgets per target and class (`event`, `relay`), one honoured 429 retry, and URLs kept out of logs. |
+| `meshkit.frames` | Packet headers and regions: `decode_header()` (route, transport codes, payload type and version, hash size 1-3, path, payload; None on short or malformed input, never raises), `region_key()`, `transport_code()` and `region_matches()`, to tell which regions a packet was scoped to. |
 | `meshkit.sanitize` | `clean_name()`, `clean_text()`, `relay_text()` and `defang_urls()`. |
 
 Every module docstring states its rules in full; the tests pin them.
