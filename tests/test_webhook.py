@@ -92,6 +92,95 @@ def test_discord_payload():
     assert d["flags"] == 4 and d["allowed_mentions"] == {"parse": []}
 
 
+def test_discord_embed_payload():
+    embed = {"title": "#bot", "author": "**alice** @everyone", "color": 0x5865F2,
+             "description": "hi [x](https://e.v) <@123>\n\n\n\n# h\x07",
+             "footer": "Mesh Bridge · #bot", "fields": [{"name": "Seen", "value": "2 h"}]}
+    d = json.loads(build_payload("discord", "fallback", "relay", username="Mesh Bridge",
+                                 embed=embed))
+    assert set(d) == {"embeds", "allowed_mentions", "username"}  # no content, no flags
+    assert d["allowed_mentions"] == {"parse": []}
+    (e,) = d["embeds"]
+    assert e == {
+        "title": "\\#bot",
+        "author": {"name": "**alice** @everyone"},  # plain text on Discord: cleaned only
+        "description": "hi \\[x\\]\\(https://e.v\\) <@123\\>\n\n\\# h",
+        "color": 0x5865F2,
+        "footer": {"text": "Mesh Bridge · #bot"},
+        "fields": [{"name": "Seen", "value": "2 h", "inline": False}]}
+    # Nothing that makes Discord fetch an address, whatever the caller passed.
+    assert not {"url", "image", "thumbnail", "video", "provider"} & set(e)
+    assert "icon_url" not in e["author"] and "icon_url" not in e["footer"]
+
+
+def test_embed_is_discord_only_and_text_still_goes_elsewhere():
+    embed = {"title": "t"}
+    assert "embeds" not in json.loads(build_payload("slack", "x", "e", embed=embed))
+    g = json.loads(build_payload("generic", "x", "e", embed=embed))
+    assert g == {"text": "x", "event": "e"}
+
+
+@pytest.mark.parametrize("embed, exc", [
+    ("x", TypeError),
+    ({}, ValueError),
+    ({"color": 1}, ValueError),                      # nothing to show
+    ({"title": "t", "url": "https://e.v"}, ValueError),
+    ({"title": "t", "image": {"url": "https://e.v"}}, ValueError),
+    ({"title": 1}, ValueError),
+    ({"title": "t", "color": -1}, ValueError),
+    ({"title": "t", "color": 0x1000000}, ValueError),
+    ({"title": "t", "color": True}, ValueError),
+    ({"fields": [{"name": "n"}]}, ValueError),
+    ({"fields": [{"name": "n", "value": "v", "inline": 1}]}, ValueError),
+    ({"fields": [{"name": "n", "value": "v", "url": "u"}]}, ValueError),
+    ({"fields": [{"name": "n", "value": "v"}] * 26}, ValueError),
+])
+def test_bad_embeds(embed, exc):
+    for fmt in ("discord", "slack", "generic"):
+        with pytest.raises(exc):
+            build_payload(fmt, "x", "e", embed=embed)
+
+
+def test_embed_limits():
+    # Full-size title, author and footer, a capped description: only fields are dropped.
+    e = json.loads(build_payload("discord", "x", "e", embed={
+        "title": "t" * 300, "description": "d" * 5000, "author": "a" * 300,
+        "footer": "f" * 3000, "fields": [{"name": "n", "value": "v" * 2000}]}))["embeds"][0]
+    assert "fields" not in e
+    e = json.loads(build_payload("discord", "x", "e", embed={
+        "title": "*" * 300, "description": "-" * 1000, "author": "a" * 300,
+        "footer": "f" * 3000,
+        "fields": [{"name": "n" * 300, "value": "v" * 2000}] * 25}))["embeds"][0]
+    assert len(e["title"]) <= 256 and e["title"].endswith("\\*")
+    assert len(e["description"]) == 2000 and len(e["author"]["name"]) <= 256
+    assert 1 <= len(e["fields"]) < 25
+    assert len(e["footer"]["text"]) <= 1024
+    assert all(len(f["name"]) <= 256 and len(f["value"]) <= 1024 for f in e["fields"])
+    total = (len(e["title"]) + len(e["description"]) + len(e["author"]["name"])
+             + len(e["footer"]["text"]) + sum(len(f["name"]) + len(f["value"])
+                                               for f in e["fields"]))
+    assert total <= 6000
+
+
+def test_embed_empty_field_values_become_zero_width():
+    e = json.loads(build_payload("discord", "x", "e", embed={
+        "fields": [{"name": "\x07", "value": "", "inline": True}]}))["embeds"][0]
+    assert e["fields"] == [{"name": "​", "value": "​", "inline": True}]
+
+
+def test_embed_is_copied_at_enqueue_and_delivered(server):
+    w, _, _ = _worker()
+    embed = {"title": "t", "fields": [{"name": "n", "value": "v"}]}
+    w.enqueue({"url": GENERIC}, "x", "relay", embed=embed)
+    embed["title"] = "changed"
+    embed["fields"][0]["value"] = "changed"
+    assert _queued(w)[0]["embed"] == {"title": "t",
+                                      "fields": [{"name": "n", "value": "v", "inline": False}]}
+    run(_run_one(server + "/d", fmt="discord", embed={"title": "hello"}))
+    body = json.loads(Handler.log[-1][2])
+    assert body["embeds"] == [{"title": "hello"}] and "content" not in body
+
+
 def test_markdown_escape_discord():
     assert markdown_escape_discord("\\*_~`|>[]()#-") == \
         "\\\\\\*\\_\\~\\`\\|\\>\\[\\]\\(\\)\\#\\-"
@@ -377,11 +466,11 @@ def slept(monkeypatch):
 
 
 async def _run_one(url, timeout=10.0, fmt="generic", username=None, budget="event",
-                   fields=None):
+                   fields=None, embed=None):
     w = WebhookWorker(allow_http=True, timeout=timeout, username=username)
     assert w.configure([{"url": url, "name": "local", "format": fmt}]) == []
     task = asyncio.create_task(w.run())
-    assert w.enqueue({"url": url}, "hello", budget, fields=fields) is None
+    assert w.enqueue({"url": url}, "hello", budget, fields=fields, embed=embed) is None
     await w.drain()
     task.cancel()
     return w.summary()[0]

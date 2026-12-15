@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meshkit"
-version = "0.2.0"
+version = "0.3.0"
 description = "Shared, vendored helpers for openHop Repeater plugins (not published to PyPI)"
 readme = "README.md"
 requires-python = ">=3.10"
