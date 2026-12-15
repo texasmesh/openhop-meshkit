@@ -1,0 +1,234 @@
+{
+  "description": "MeshCore GRP_TXT vectors; see make_group_text.py",
+  "vectors": [
+    {
+      "id": "bot_hello",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "ca03306a305b7010a92072b9121900fc589160b2fd92a83852a789bce38b4a82c7fe33",
+      "expected": {
+        "timestamp": 1765800000,
+        "sender": "alice",
+        "text": "hello mesh"
+      },
+      "note": ""
+    },
+    {
+      "id": "test_colons",
+      "channel": "#test",
+      "secret_hex": "9cd8fcf22a47333b591d96a2b848b73f",
+      "payload_hex": "d961fcb5ae64c6c5d1d6e50ea8df5ace3e6253df44de72d3852445bf97ba0538a62c9f",
+      "expected": {
+        "timestamp": 1765800001,
+        "sender": "Bob",
+        "text": "ping: pong: done"
+      },
+      "note": "split on the FIRST ': ' only"
+    },
+    {
+      "id": "test_unicode",
+      "channel": "#test",
+      "secret_hex": "9cd8fcf22a47333b591d96a2b848b73f",
+      "payload_hex": "d9739eda60389b47dc4241a03e2b2f940dbc4b8cbacf3f4ec99ee97904ad934c350b94823d76efb1b3866a4f2904be77222dc4",
+      "expected": {
+        "timestamp": 1765800002,
+        "sender": "Zoë",
+        "text": "héllo wörld 🙂 ✓"
+      },
+      "note": ""
+    },
+    {
+      "id": "mixed_case_name_long",
+      "channel": "#Mesh_Ops-2",
+      "secret_hex": "d92fead79e715985580e3b51bf485e90",
+      "payload_hex": "ce5d730e4ec4839acf32fce35be5724224914aa1c72ff512ebd8aa69892b1d80e495eaa1c72ff512ebd8aa69892b1d80e495eaa1c72ff512ebd8aa69892b1d80e495ea335153ffe1f01c396207f0b037109d14e479d04c263e28eef22d823784e75a5154b8ae19e69becc10e9e3a545cfb2eaf7a85bbb6e0c538d229f4666fe71b8c7f4267e97996b24de13afc88e90d9c3266c67a4539a7f47bd11a2870d5b762af328b8a7bb778825dd3aebcc28dc58c8a52",
+      "expected": {
+        "timestamp": 1765800003,
+        "sender": "relay-1",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx the quick brown fox jumps over the lazy dog  the quick brown fox jumps over the lazy dog "
+      },
+      "note": "several AES blocks"
+    },
+    {
+      "id": "private_16",
+      "channel": null,
+      "secret_hex": "8b3387e9c5cdea6ac9e5edbaa115cd72",
+      "payload_hex": "11ec3e143b0b60385bd8866f0fdc217664774d78c483c8ffb84144dc109fdf28fd8faa",
+      "expected": {
+        "timestamp": 1765800004,
+        "sender": "carol",
+        "text": "private hi"
+      },
+      "note": "16-byte private channel secret"
+    },
+    {
+      "id": "private_32_zero_tail",
+      "channel": null,
+      "secret_hex": "8b3387e9c5cdea6ac9e5edbaa115cd7200000000000000000000000000000000",
+      "payload_hex": "115f732c892b178246116d04cd05de278e0ea7cf8976410fa768d44ab66914d4bdca6b",
+      "expected": {
+        "timestamp": 1765800005,
+        "sender": "carol",
+        "text": "padded"
+      },
+      "note": "32-byte secret, zero second half"
+    },
+    {
+      "id": "private_32_full",
+      "channel": null,
+      "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "payload_hex": "63d4acfaff79f87ee51a3544bc2240bbb1664991678a788f279389d88638a67630c8c7",
+      "expected": {
+        "timestamp": 1765800006,
+        "sender": "dave",
+        "text": "full key"
+      },
+      "note": "32-byte secret: HMAC over all 32"
+    },
+    {
+      "id": "no_sender",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "ca75defb47dbb417c4d48c97502e275c44959cf6aa0d4031144dbe84a9ea17020e2584",
+      "expected": {
+        "timestamp": 1765800007,
+        "sender": "",
+        "text": "no sender here"
+      },
+      "note": "no ': ' at all"
+    },
+    {
+      "id": "leading_separator",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "cad05e2f5f1db6033c1fd9614948d67ab4e31d",
+      "expected": {
+        "timestamp": 1765800008,
+        "sender": "",
+        "text": "leading"
+      },
+      "note": "empty sender before the first ': '"
+    },
+    {
+      "id": "nul_terminated",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "caf0a066ec1bc4624c0fd4058dab924e842909b8943256bc4c92be32d53040e0db26fe",
+      "expected": {
+        "timestamp": 1765800009,
+        "sender": "alice",
+        "text": "hi"
+      },
+      "note": "text stops at the first NUL"
+    },
+    {
+      "id": "invalid_utf8",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "cae20e3c67871546bd17e83e0bd4da4635fbbdefccd7c52b35293a485f02911ff08734",
+      "expected": {
+        "timestamp": 1765800010,
+        "sender": "eve",
+        "text": "bad �� bytes"
+      },
+      "note": "invalid UTF-8 -> U+FFFD"
+    },
+    {
+      "id": "max_timestamp",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "cacc1e2ffd2c55f0b970e192fa86bdab535d16",
+      "expected": {
+        "timestamp": 4294967295,
+        "sender": "a",
+        "text": "b"
+      },
+      "note": ""
+    },
+    {
+      "id": "flags_not_plain",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "ca386708bbb11a5e724459c7e81e96f7b3a971498a91825b4a2ab234db7e9e1a5c0261",
+      "expected": null,
+      "note": "text type 1 (not plain text)"
+    },
+    {
+      "id": "wrong_key",
+      "channel": "#test",
+      "secret_hex": "9cd8fcf22a47333b591d96a2b848b73f",
+      "payload_hex": "ca03306a305b7010a92072b9121900fc589160b2fd92a83852a789bce38b4a82c7fe33",
+      "expected": null,
+      "note": "#bot payload, #test key"
+    },
+    {
+      "id": "wrong_key_same_hash_byte",
+      "channel": "#bot58",
+      "secret_hex": "485a08f1b9c1e68ccb2443742b941927",
+      "payload_hex": "ca03306a305b7010a92072b9121900fc589160b2fd92a83852a789bce38b4a82c7fe33",
+      "expected": null,
+      "note": "the hash byte matches, so the MAC is what rejects it"
+    },
+    {
+      "id": "tampered_mac",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "ca02306a305b7010a92072b9121900fc589160b2fd92a83852a789bce38b4a82c7fe33",
+      "expected": null,
+      "note": ""
+    },
+    {
+      "id": "tampered_ciphertext",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "ca03306a305b7010a92072b9121900fc589160b2fd92a83852a789bce38b4a82c7feb3",
+      "expected": null,
+      "note": ""
+    },
+    {
+      "id": "truncated_block",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "ca7e8c76bdad870b69e45e4bbc7eabb8f9e48031d4043f696c833d402f201d98da179931d4043f696c833d402f201d98da1799",
+      "expected": null,
+      "note": "last block dropped: MAC fails"
+    },
+    {
+      "id": "too_short_3",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "ca0330",
+      "expected": null,
+      "note": "hash + MAC, no ciphertext"
+    },
+    {
+      "id": "too_short_1",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "ca",
+      "expected": null,
+      "note": ""
+    },
+    {
+      "id": "empty",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "",
+      "expected": null,
+      "note": ""
+    },
+    {
+      "id": "wrong_hash_byte",
+      "channel": "#bot",
+      "secret_hex": "eb50a1bcb3e4e5d7bf69a57c9dada211",
+      "payload_hex": "cb03306a305b7010a92072b9121900fc589160b2fd92a83852a789bce38b4a82c7fe33",
+      "expected": null,
+      "note": "meshkit checks the hash byte; OpenBot's group_text_plain does not",
+      "openbot_expected": {
+        "timestamp": 1765800000,
+        "sender": "alice",
+        "text": "hello mesh"
+      }
+    }
+  ]
+}
