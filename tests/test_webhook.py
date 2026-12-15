@@ -168,6 +168,21 @@ def test_embed_empty_field_values_become_zero_width():
     assert e["fields"] == [{"name": "​", "value": "​", "inline": True}]
 
 
+@pytest.mark.parametrize("embed", [
+    {"title": "\u200e"}, {"description": " \n \n"}, {"title": "\ufeff", "description": "\x07"}])
+def test_embed_with_nothing_visible_falls_back_to_content(embed):
+    d = json.loads(build_payload("discord", "plain *x*", "e", embed=embed))
+    assert d == {"content": "plain \\*x\\*", "allowed_mentions": {"parse": []}, "flags": 4}
+
+
+def test_embed_drops_empty_parts_and_blanks_invisible_fields():
+    e = json.loads(build_payload("discord", "x", "e", embed={
+        "title": "\u200e", "description": "d",
+        "fields": [{"name": "n", "value": "\ufeff"}]}))["embeds"][0]
+    assert e == {"description": "d",
+                 "fields": [{"name": "n", "value": "\u200b", "inline": False}]}
+
+
 def test_embed_is_copied_at_enqueue_and_delivered(server):
     w, _, _ = _worker()
     embed = {"title": "t", "fields": [{"name": "n", "value": "v"}]}
