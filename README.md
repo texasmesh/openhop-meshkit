@@ -83,3 +83,7 @@ decoder over the same ones, so drift between the two shows up. That check is run
 because it needs both repos. There is one intended difference: meshkit rejects a payload
 whose channel hash byte doesn't match before it tries the MAC, and OpenBot doesn't check
 that byte.
+
+## Support
+
+If meshkit is useful to you, you can [buy me a coffee](https://buymeacoffee.com/zfouts).
